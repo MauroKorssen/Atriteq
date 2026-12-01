@@ -4,6 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Artiteq – Picture rail hanging systems & Product Catalogue 2026</title>
+<!-- =====================================================================
+     Google Analytics 4 (gtag.js)
+     >>> PASTE YOUR REAL GA4 MEASUREMENT ID BELOW: replace BOTH occurrences
+     >>> of "G-XXXXXXXXXX" (in the script URL and in GA4_MEASUREMENT_ID).
+     ===================================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  var GA4_MEASUREMENT_ID = "G-XXXXXXXXXX"; // <-- your GA4 Measurement ID here
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", GA4_MEASUREMENT_ID);
+
+  // Safe tracking helper: sends to GA4 via gtag (if loaded) and pushes a
+  // GTM-style event object to dataLayer for Google Tag Manager triggers.
+  // Never pass PII (names, e-mail addresses, street addresses) in params.
+  function trackCatalogEvent(eventName, params) {
+    params = params || {};
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", eventName, params);
+      window.dataLayer = window.dataLayer || [];
+      var payload = { event: eventName };
+      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
+      window.dataLayer.push(payload);
+    } catch (e) { /* analytics must never break the catalogue */ }
+  }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
@@ -14,7 +41,7 @@ a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit}
 
 /* Official Artiteq Website Template Styles */
-.usp{background:var(--grey-light);color:#D3D3D3;text-align:center;font-size:13px;font-weight:600;padding:8px 16px}
+.usp{background:var(--blue);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 16px}
 header.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e5e7eb}
 .bar{max-width:1320px;margin:auto;display:flex;align-items:center;gap:24px;padding:12px 24px}
 .bar img{height:44px;display:block}
@@ -247,6 +274,26 @@ footer.site-footer a:hover{color:#fff}
 .toast{position:fixed;bottom:20px;right:20px;z-index:120;background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.25);border:1px solid #334155;font-size:12px;font-weight:600;display:none;align-items:center;gap:8px}
 .toast.open{display:flex}
 
+/* ========================================================================= */
+/* PDF.JS RENDERING MODE (real catalogue pages)                              */
+/* ========================================================================= */
+.fb-spread.pdf-mode{display:flex;align-items:center;justify-content:center;max-width:none;width:auto;min-height:0;background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.pdf-sheet{position:relative;background:#fff;border-radius:4px;box-shadow:0 24px 48px -12px rgba(30,37,43,.28),0 0 1px 1px rgba(30,37,43,.08);overflow:hidden}
+.pdf-sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pdf-sheet.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:36px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(to right,transparent,rgba(0,0,0,.07) 45%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.07) 55%,transparent)}
+.pdf-layer{position:absolute;inset:0;z-index:5}
+.pdf-hot{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:3px;cursor:pointer;outline:2px solid transparent;transition:background .12s,outline-color .12s}
+.pdf-hot:hover{background:rgba(0,119,200,.16);outline-color:var(--blue)}
+.pdf-hot.hit,.pdf-mark{background:rgba(250,204,21,.38);outline:2px solid #EAB308}
+.pdf-mark{position:absolute;pointer-events:none;border-radius:2px}
+.pdf-msg{min-width:320px;max-width:520px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px;text-align:center;color:#475569;font-size:13px;line-height:1.6;box-shadow:0 16px 40px rgba(30,37,43,.12)}
+.pdf-msg i{font-size:26px;color:var(--blue);margin-bottom:10px;display:block}
+.pdf-msg code{background:var(--grey);padding:1px 6px;border-radius:4px;font-size:11px}
+.fb-thumb.pdf{padding:4px;flex-direction:column;gap:3px}
+.fb-thumb.pdf canvas{display:block;height:58px;width:auto;background:#F8FAFC;border-radius:3px}
+.fb-thumb.pdf code{font-size:9px}
+.fb-ctrl-btn.on{background:#fff;color:var(--ink);border-color:#fff}
+
 @media(max-width:1024px){
   .fb-drawer{position:absolute;inset:0 auto 0 0;box-shadow:10px 0 30px rgba(0,0,0,.15)}
   .fb-stage{padding:16px 46px}
@@ -458,6 +505,16 @@ footer.site-footer a:hover{color:#fff}
             <button type="button" class="fb-ctrl-btn" id="fb-zoom-label" style="border:0;background:transparent;padding:5px 7px" onclick="resetZoom()" title="Reset 100%">100%</button>
             <button type="button" class="fb-ctrl-btn" style="border:0;background:transparent;padding:5px 8px" onclick="adjustZoom(0.2)" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
           </div>
+
+          <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,.1);border-radius:8px;padding:2px;gap:2px">
+            <button type="button" class="fb-ctrl-btn" id="fb-mode-pdf" style="border:0;padding:5px 8px" onclick="setViewMode('pdf')" title="Show the original PDF pages"><i class="fa-solid fa-file-image"></i> PDF</button>
+            <button type="button" class="fb-ctrl-btn" id="fb-mode-html" style="border:0;padding:5px 8px" onclick="setViewMode('html')" title="Show the interactive HTML cards"><i class="fa-solid fa-table-cells-large"></i> Cards</button>
+          </div>
+
+          <label class="fb-ctrl-btn" title="Open a catalogue PDF from your computer">
+            <i class="fa-solid fa-folder-open"></i>
+            <input type="file" accept="application/pdf,.pdf" hidden onchange="openLocalPdf(this)">
+          </label>
 
           <button type="button" class="fb-ctrl-btn primary" onclick="openPdfGateModal()">
             <i class="fa-solid fa-file-pdf"></i>
@@ -732,6 +789,7 @@ footer.site-footer a:hover{color:#fff}
 <!-- Toast Feedback -->
 <div class="toast" id="toast"><i class="fa-solid fa-circle-check" style="color:#34D399"></i><span id="toast-text">OK</span></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 // =========================================================================
 // 1. FULL MULTILINGUAL DICTIONARY (NL | EN | DE | FR) FOR WEBSITE & FLIPBOOK
@@ -1473,6 +1531,7 @@ document.addEventListener("DOMContentLoaded", () => {
   buildToc();
   buildThumbnails();
   renderAdminTable();
+  loadPdfForLang(currentLang);
   route();
 
   // Hero Slider
@@ -1577,6 +1636,9 @@ function setLanguage(lang) {
   document.getElementById("hdr-login").href = `https://www.artiteq.com/customer_authentication/redirect?locale=${lang}&region_country=NL`;
   document.getElementById("hdr-bag").href = `https://www.artiteq.com/${lang}/cart`;
 
+  // Load the real catalogue PDF for this language (falls back to HTML cards if unavailable)
+  loadPdfForLang(lang);
+
   // Re-build chapters drawer, bottom thumbnails, active search dropdown & flipbook spread in chosen language
   buildToc();
   buildThumbnails();
@@ -1602,6 +1664,7 @@ function tr(val) {
 // 6. FLIPBOOK RENDERING, ZOOM, FULLSCREEN & NAVIGATION
 // =========================================================================
 function buildToc() {
+  if (pdfActive()) return buildPdfToc();
   const list = document.getElementById("fb-toc-list");
   list.innerHTML = pages.map(p => `
     <button type="button" class="fb-toc-btn" data-toc-id="${p.id}" onclick="goToPage(${p.id})">
@@ -1613,6 +1676,7 @@ function buildToc() {
 }
 
 function buildThumbnails() {
+  if (pdfActive()) return buildPdfThumbnails();
   const strip = document.getElementById("fb-thumbs");
   strip.innerHTML = pages.map((p, i) => `
     <button type="button" class="fb-thumb" data-thumb="${i}" onclick="goToPage(${p.id})">
@@ -1625,6 +1689,7 @@ function buildThumbnails() {
 
 function toggleTocDrawer() {
   document.getElementById("fb-drawer").classList.toggle("closed");
+  if (pdfActive()) renderSpread(); // stage width changed → refit the PDF page
 }
 
 function adjustZoom(delta) {
@@ -1646,6 +1711,11 @@ function applyTransform() {
   layer.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
   document.getElementById("fb-zoom-label").textContent = `${Math.round(zoom * 100)}%`;
   stage.classList.toggle("pannable", zoom > 1);
+  // Re-rasterise the PDF page at the new zoom so text & drawings stay sharp
+  if (pdfActive()) {
+    clearTimeout(pdfZoomTimer);
+    pdfZoomTimer = setTimeout(drawPdfView, 180);
+  }
 }
 
 function toggleFbFullscreen() {
@@ -1822,6 +1892,10 @@ function renderPageContent(page, side) {
 function renderSpread() {
   const spread = document.getElementById("fb-spread");
   if (!spread) return;
+  updateModeButtons();
+  if (pdfActive()) return renderPdfSpread();
+  if (viewMode === "pdf" && pdfState.status === "loading") return renderPdfMessage("loading");
+  spread.classList.remove("pdf-mode");
   const dual = isDualPage();
   const t = i18n[currentLang] || i18n.en;
 
@@ -1851,6 +1925,7 @@ function renderSpread() {
 }
 
 function nextSpread() {
+  if (pdfActive()) return pdfStep(1);
   const step = isDualPage() ? 2 : 1;
   if (spreadIdx + step < pages.length) {
     lastTurnDir = "next";
@@ -1860,6 +1935,7 @@ function nextSpread() {
 }
 
 function prevSpread() {
+  if (pdfActive()) return pdfStep(-1);
   const step = isDualPage() ? 2 : 1;
   if (spreadIdx - step >= 0) {
     lastTurnDir = "prev";
@@ -1878,6 +1954,7 @@ function goToPage(pageId) {
 }
 
 function updateActiveIndicators() {
+  if (pdfActive()) return updatePdfIndicators();
   const activeId = pages[spreadIdx]?.id || 1;
   document.querySelectorAll(".fb-toc-btn").forEach(el => {
     const id = parseInt(el.dataset.tocId, 10);
@@ -1894,26 +1971,42 @@ function updateActiveIndicators() {
 // =========================================================================
 // 7. INSTANT SKU & PRODUCT SEARCH
 // =========================================================================
+// GA4: log a search once the user pauses typing (600 ms), not on every keystroke.
+// Identical consecutive searches (e.g. re-runs after PDF indexing) are logged once.
+let searchTrackTimer, lastTrackedSearch = "";
+function trackSearchDebounced(q, resultsCount) {
+  clearTimeout(searchTrackTimer);
+  searchTrackTimer = setTimeout(() => {
+    const key = `${q}|${resultsCount}|${currentLang}`;
+    if (key === lastTrackedSearch) return;
+    lastTrackedSearch = key;
+    trackCatalogEvent("catalog_search", { search_term: q, results_count: resultsCount, catalog_language: currentLang });
+  }, 600);
+}
+
 function handleSearch(val) {
   const drop = document.getElementById("fb-search-drop");
   const clearBtn = document.getElementById("fb-search-clear");
   const q = val.trim().toLowerCase();
 
   if (q.length < 2) {
+    clearTimeout(searchTrackTimer);
     drop.style.display = "none";
     clearBtn.style.display = "none";
     renderSpread();
     return;
   }
   clearBtn.style.display = "block";
+  if (pdfActive()) return handlePdfSearch(val, q, drop);
 
   const results = Object.entries(skuCatalog).filter(([sku, item]) => {
     const title = (item.name[currentLang] || item.name.en).toLowerCase();
     return sku.toLowerCase().includes(q) || title.includes(q);
   });
+  trackSearchDebounced(q, results.length);
 
   if (results.length === 0) {
-    drop.innerHTML = `<div style="padding:12px;font-size:12px;color:#64748B">No products found for "${val}".</div>`;
+    drop.innerHTML = `<div style="padding:12px;font-size:12px;color:#64748B">No products found for "${escHtml(val)}".</div>`;
   } else {
     drop.innerHTML = results.map(([sku, item]) => `
       <button type="button" class="fb-search-hit" onclick="selectSearchHit('${sku}', ${item.page})">
@@ -1930,7 +2023,12 @@ function handleSearch(val) {
 
 function selectSearchHit(sku, pageId) {
   document.getElementById("fb-search-drop").style.display = "none";
-  goToPage(pageId);
+  if (pdfActive()) {
+    const hitPage = pdfFindText(sku)[0];
+    if (hitPage) goToPdfPage(hitPage, sku.toLowerCase());
+  } else {
+    goToPage(pageId);
+  }
   showToast(`Article number ${sku} located in catalog`);
 }
 
@@ -1959,12 +2057,25 @@ function handlePdfLeadSubmit(e) {
     fr: "CATALOGUE_PRODUITS_-_FR_2026.pdf"
   };
   document.getElementById("pdf-unlocked-file").textContent = files[currentLang] || files.en;
+  // GA4: language + file only — never send form fields (name, e-mail, address) to analytics
+  trackCatalogEvent("catalog_pdf_download", { catalog_language: currentLang, file_name: files[currentLang] || files.en });
   document.getElementById("pdf-unlocked-banner").classList.add("open");
   triggerActualPdfDownload();
 }
 
 function triggerActualPdfDownload() {
   const filename = document.getElementById("pdf-unlocked-file").textContent || "PRODUCT_CATALOGUE_-_EN_2026.pdf";
+  // Serve the real catalogue PDF when it has been loaded for this language
+  if (pdfState.lang === currentLang && pdfState.status === "ready" && pdfState.entry && pdfState.entry.url) {
+    const a = document.createElement("a");
+    a.href = pdfState.entry.url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`Downloading ${filename}...`);
+    return;
+  }
   const content = `%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R >> endobj\n4 0 obj << /Length 68 >> stream\nBT /F1 18 Tf 50 750 Td (Artiteq Product Catalogue 2026 - ${currentLang.toUpperCase()}) Tj ET\nendstream endobj\nxref\n0 5\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000198 00000 n \ntrailer << /Size 5 /Root 1 0 R >>\nstartxref\n315\n%%EOF`;
   const blob = new Blob([content], { type: "application/pdf" });
   const a = document.createElement("a");
@@ -1990,12 +2101,14 @@ function openShopifyProduct(sku) {
   document.getElementById("sp-url").textContent = url;
   document.getElementById("sp-ext-link").href = url;
   document.getElementById("shopify-product-modal").classList.add("open");
+  trackCatalogEvent("catalog_product_click", { sku: sku, product_name: title, catalog_language: currentLang });
 }
 
 function triggerAddToCart() {
   bagCount++;
   document.getElementById("bag-count").textContent = bagCount;
   closeModal("shopify-product-modal");
+  trackCatalogEvent("catalog_add_to_cart", { sku: activeModalSku, catalog_language: currentLang });
   showToast(`SKU ${activeModalSku} added to Artiteq Shopify Bag (${bagCount})`);
 }
 
@@ -2003,6 +2116,7 @@ function openVideoModal(title, desc) {
   document.getElementById("vid-title").textContent = title;
   document.getElementById("vid-desc").textContent = desc;
   document.getElementById("video-modal").classList.add("open");
+  trackCatalogEvent("catalog_video_open", { video_title: title, catalog_language: currentLang });
 }
 
 function openAdminModal() {
@@ -2033,12 +2147,508 @@ function closeModal(id) {
 }
 
 let toastTimer;
-function showToast(msg) {
+function showToast(msg, ms) {
   const el = document.getElementById("toast");
   document.getElementById("toast-text").textContent = msg;
   el.classList.add("open");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("open"), 3000);
+  toastTimer = setTimeout(() => el.classList.remove("open"), ms || 3000);
+}
+
+// =========================================================================
+// 9. REAL PDF RENDERING (PDF.js) — exact catalogue design, drawings & layout
+// =========================================================================
+// PDF files per language. Relative paths resolve next to this HTML file;
+// on Shopify, replace them with the CDN URLs of the uploaded files.
+const PDF_SOURCES = {
+  nl: "PRODUCT_CATALOGUS_-_NL.pdf",
+  en: "PRODUCT_CATALOGUE_-_EN.pdf",
+  de: "PRODUKTKATALOG_-_DE.pdf",
+  fr: "CATALOGUE_PRODUITS_-_FR.pdf"
+};
+const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+// Article numbers as printed in the catalogue: 30.41200, 9.4945, 09.23200, TS00001WH1 ...
+const SKU_RE = /\b(?:\d{1,2}\.\d{3,6}[A-Z0-9]*|[A-Z]{2,3}\d{4,6}[A-Z0-9]*)\b/g;
+
+const PDF_UI = {
+  nl: { loading: "Catalogus-PDF laden…", missing: "PDF niet gevonden — interactieve kaarten worden getoond. Open de PDF via het mapje.", indexing: "PDF-tekst wordt geïndexeerd…", none: "Geen resultaten in de PDF voor", cover: "Cover", fileHint: "Zet het bestand naast deze HTML of open het via het mapje-icoon." },
+  en: { loading: "Loading catalogue PDF…", missing: "PDF not found — showing interactive cards. Use the folder icon to open the PDF.", indexing: "Indexing PDF text…", none: "No results in the PDF for", cover: "Cover", fileHint: "Place the file next to this HTML page or open it with the folder icon." },
+  de: { loading: "Katalog-PDF wird geladen…", missing: "PDF nicht gefunden — interaktive Karten werden angezeigt. PDF über das Ordner-Symbol öffnen.", indexing: "PDF-Text wird indiziert…", none: "Keine Treffer im PDF für", cover: "Cover", fileHint: "Legen Sie die Datei neben diese HTML-Seite oder öffnen Sie sie über das Ordner-Symbol." },
+  fr: { loading: "Chargement du catalogue PDF…", missing: "PDF introuvable — affichage des fiches interactives. Ouvrez le PDF via l'icône dossier.", indexing: "Indexation du texte PDF…", none: "Aucun résultat dans le PDF pour", cover: "Couverture", fileHint: "Placez le fichier à côté de cette page HTML ou ouvrez-le via l'icône dossier." }
+};
+function pdfUi() { return PDF_UI[currentLang] || PDF_UI.en; }
+
+let viewMode = "pdf";          // "pdf" = real PDF pages, "html" = interactive cards
+let pdfZoomTimer;
+const pdfCache = {};           // lang -> loaded catalogue entry
+const pdfState = { lang: null, status: "idle", entry: null, views: [], viewIdx: 0, dual: null, loadSeq: 0, drawSeq: 0, renderTask: null, shownKey: null, error: "" };
+
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_CDN + "pdf.worker.min.js";
+
+function pdfActive() {
+  return viewMode === "pdf" && pdfState.status === "ready" && pdfState.lang === currentLang && !!pdfState.entry;
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function loadPdfForLang(lang, localFile) {
+  const seq = ++pdfState.loadSeq;
+  if (!window.pdfjsLib) return setPdfFailed(lang, "PDF.js library could not be loaded");
+  if (!localFile && pdfCache[lang]) return applyPdf(lang, pdfCache[lang]);
+  // Browsers block XHR on file:// pages (CORS), so fetching the PDF can only fail there.
+  // Skip the request; the folder icon (local file picker) still works.
+  if (!localFile && location.protocol === "file:") return setPdfFailed(lang, "PDF cannot be fetched from a file:// page");
+
+  pdfState.status = "loading";
+  pdfState.lang = lang;
+  pdfState.entry = null;
+  pdfState.error = "";
+  if (viewMode === "pdf") renderSpread();
+
+  try {
+    const params = { cMapUrl: PDFJS_CDN + "cmaps/", cMapPacked: true, standardFontDataUrl: PDFJS_CDN + "standard_fonts/" };
+    let url;
+    if (localFile) {
+      params.data = new Uint8Array(await localFile.arrayBuffer());
+      url = URL.createObjectURL(localFile);
+    } else {
+      url = PDF_SOURCES[lang];
+      params.url = url;
+    }
+    const doc = await pdfjsLib.getDocument(params).promise;
+    const pages = await Promise.all(Array.from({ length: doc.numPages }, (_, i) => doc.getPage(i + 1)));
+
+    // Landscape PDF pages are 2-page spreads: number them like the printed catalogue
+    let n = 1;
+    const meta = pages.map(p => {
+      const v = p.getViewport({ scale: 1 });
+      const wide = v.width > v.height * 1.15;
+      const first = n;
+      n += wide ? 2 : 1;
+      return { w: v.width, h: v.height, wide, first, last: wide ? first + 1 : first, label: wide ? `${first}-${first + 1}` : `${first}` };
+    });
+
+    const entry = { doc, url, pages, meta, totalCat: n - 1, items: [], textLower: null, text: null };
+    if (pdfCache[lang] && pdfCache[lang].url && pdfCache[lang].url.startsWith("blob:")) URL.revokeObjectURL(pdfCache[lang].url);
+    pdfCache[lang] = entry;
+    if (seq !== pdfState.loadSeq) return;
+    applyPdf(lang, entry);
+    indexPdfText(entry);
+  } catch (err) {
+    if (seq !== pdfState.loadSeq) return;
+    console.warn("[catalogue] PDF load failed:", (err && err.message) || err);
+    setPdfFailed(lang, (err && err.message) || String(err));
+  }
+}
+
+function applyPdf(lang, entry) {
+  pdfState.status = "ready";
+  pdfState.lang = lang;
+  pdfState.entry = entry;
+  pdfState.dual = null;
+  pdfState.shownKey = null;
+  pdfState.viewIdx = 0;
+  buildPdfViews();
+  buildToc();
+  buildThumbnails();
+  renderSpread();
+}
+
+function setPdfFailed(lang, msg) {
+  pdfState.status = "failed";
+  pdfState.lang = lang;
+  pdfState.entry = null;
+  pdfState.error = msg;
+  pdfState.shownKey = null;
+  if (lang === currentLang && viewMode === "pdf") {
+    showToast(`${pdfUi().missing} (${PDF_SOURCES[lang]})`, 6000);
+  }
+  buildToc();
+  buildThumbnails();
+  renderSpread();
+}
+
+function openLocalPdf(input) {
+  const file = input.files && input.files[0];
+  input.value = "";
+  if (!file) return;
+  viewMode = "pdf";
+  loadPdfForLang(currentLang, file);
+  showToast(`${file.name} → ${currentLang.toUpperCase()}`);
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  pdfState.shownKey = null;
+  resetZoom();
+  if (mode === "pdf" && pdfState.lang !== currentLang) loadPdfForLang(currentLang);
+  if (mode === "pdf" && pdfState.status === "failed" && pdfState.lang === currentLang) {
+    showToast(`${pdfUi().missing} (${PDF_SOURCES[currentLang]})`, 6000);
+  }
+  buildToc();
+  buildThumbnails();
+  renderSpread();
+  const val = document.getElementById("fb-search-input").value;
+  if (val.trim().length >= 2) handleSearch(val);
+}
+
+function updateModeButtons() {
+  const pdfBtn = document.getElementById("fb-mode-pdf");
+  const htmlBtn = document.getElementById("fb-mode-html");
+  if (!pdfBtn) return;
+  const showingPdf = viewMode === "pdf" && pdfState.status !== "failed";
+  pdfBtn.classList.toggle("on", showingPdf);
+  htmlBtn.classList.toggle("on", !showingPdf);
+  pdfBtn.title = pdfState.status === "failed" && pdfState.lang === currentLang
+    ? `${PDF_SOURCES[currentLang]}: ${pdfState.error}`
+    : "Show the original PDF pages";
+}
+
+// One "view" = what is shown at once: a full spread on wide screens,
+// half a spread (one catalogue page) on narrow screens.
+function buildPdfViews() {
+  const e = pdfState.entry;
+  const dual = isDualPage();
+  const views = [];
+  e.meta.forEach((m, i) => {
+    if (m.wide && !dual) {
+      views.push({ page: i + 1, half: "L", label: `${m.first}` });
+      views.push({ page: i + 1, half: "R", label: `${m.last}` });
+    } else {
+      views.push({ page: i + 1, half: null, label: m.label });
+    }
+  });
+  pdfState.views = views;
+  pdfState.dual = dual;
+}
+
+function pdfCurrentView() { return pdfState.views[pdfState.viewIdx]; }
+
+function pdfFitBox(v) {
+  const m = pdfState.entry.meta[v.page - 1];
+  const stage = document.getElementById("fb-stage");
+  const cs = getComputedStyle(stage);
+  const availW = Math.max(220, stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8);
+  const availH = Math.max(260, stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  const w = v.half ? m.w / 2 : m.w;
+  const fit = Math.min(availW / w, availH / m.h);
+  return { fit, w: Math.floor(w * fit), h: Math.floor(m.h * fit), offsetX: v.half === "R" ? -(m.w / 2) * fit : 0 };
+}
+
+function renderPdfMessage(kind) {
+  const spread = document.getElementById("fb-spread");
+  spread.classList.add("pdf-mode");
+  spread.classList.remove("single", "turn-next", "turn-prev");
+  pdfState.shownKey = null;
+  const ui = pdfUi();
+  spread.innerHTML = `
+    <div class="pdf-msg">
+      <i class="fa-solid fa-circle-notch fa-spin"></i>
+      <b style="color:var(--ink)">${ui.loading}</b><br>
+      <code>${escHtml(PDF_SOURCES[currentLang])}</code>
+    </div>`;
+  document.getElementById("fb-spread-status").textContent = "…";
+}
+
+function renderPdfSpread() {
+  const spread = document.getElementById("fb-spread");
+  const t = i18n[currentLang] || i18n.en;
+
+  if (pdfState.dual !== isDualPage()) {
+    const curPage = pdfCurrentView() ? pdfCurrentView().page : 1;
+    buildPdfViews();
+    pdfState.viewIdx = Math.max(0, pdfState.views.findIndex(v => v.page === curPage));
+    buildThumbnails();
+  }
+
+  const v = pdfCurrentView();
+  const m = pdfState.entry.meta[v.page - 1];
+  const box = pdfFitBox(v);
+  const last = pdfState.views.length - 1;
+
+  document.getElementById("fb-spread-status").textContent = `${t.pageWord} ${v.label} ${t.ofWord} ${pdfState.entry.totalCat}`;
+  document.getElementById("fb-prev").disabled = pdfState.viewIdx === 0;
+  document.getElementById("fb-next").disabled = pdfState.viewIdx >= last;
+
+  const key = `${pdfState.lang}|${v.page}|${v.half}|${box.w}x${box.h}`;
+  if (key !== pdfState.shownKey) {
+    spread.classList.add("pdf-mode");
+    spread.classList.remove("single", "turn-next", "turn-prev");
+    void spread.offsetWidth;
+    spread.classList.add(lastTurnDir === "next" ? "turn-next" : "turn-prev");
+    spread.innerHTML = `
+      <div class="pdf-sheet ${m.wide && !v.half ? "spread" : ""}" style="width:${box.w}px;height:${box.h}px">
+        <canvas></canvas>
+        <div class="pdf-layer" id="pdf-layer"></div>
+        ${pdfState.viewIdx > 0 ? `<div class="peel-l" onclick="prevSpread()" title="Previous page"></div>` : ""}
+        ${pdfState.viewIdx < last ? `<div class="peel-r" onclick="nextSpread()" title="Next page"></div>` : ""}
+      </div>`;
+    pdfState.shownKey = key;
+    drawPdfView();
+  } else {
+    drawPdfOverlay();
+  }
+  updatePdfIndicators();
+}
+
+async function drawPdfView() {
+  if (!pdfActive()) return;
+  const seq = ++pdfState.drawSeq;
+  const v = pdfCurrentView();
+  const m = pdfState.entry.meta[v.page - 1];
+  const page = pdfState.entry.pages[v.page - 1];
+  const sheet = document.querySelector("#fb-spread .pdf-sheet");
+  if (!sheet) return;
+
+  // Rasterise at CSS size × devicePixelRatio × zoom (capped to keep memory sane)
+  const box = pdfFitBox(v);
+  const cssW = v.half ? m.w / 2 : m.w;
+  let px = box.fit * (window.devicePixelRatio || 1) * Math.max(1, zoom);
+  const maxSide = 8192, maxArea = 32e6;
+  if (cssW * px > maxSide) px *= maxSide / (cssW * px);
+  if (m.h * px > maxSide) px *= maxSide / (m.h * px);
+  const area = cssW * px * m.h * px;
+  if (area > maxArea) px *= Math.sqrt(maxArea / area);
+
+  const viewport = page.getViewport({ scale: px, offsetX: v.half === "R" ? -(m.w / 2) * px : 0 });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(cssW * px);
+  canvas.height = Math.round(m.h * px);
+
+  if (pdfState.renderTask) { try { pdfState.renderTask.cancel(); } catch (e) {} }
+  const task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+  pdfState.renderTask = task;
+  try { await task.promise; } catch (e) { return; } // cancelled by a newer render
+  if (seq !== pdfState.drawSeq || !sheet.isConnected) return;
+
+  const old = sheet.querySelector("canvas");
+  if (old) sheet.replaceChild(canvas, old); else sheet.prepend(canvas);
+  drawPdfOverlay();
+}
+
+async function pdfPageItems(entry, n) {
+  if (!entry.items[n - 1]) {
+    const tc = await entry.pages[n - 1].getTextContent();
+    entry.items[n - 1] = tc.items;
+  }
+  return entry.items[n - 1];
+}
+
+// Clickable article numbers + search highlights, positioned over the canvas
+async function drawPdfOverlay() {
+  if (!pdfActive()) return;
+  const entry = pdfState.entry;
+  const v = pdfCurrentView();
+  const items = await pdfPageItems(entry, v.page);
+  if (!pdfActive() || pdfCurrentView() !== v) return;
+  const layer = document.getElementById("pdf-layer");
+  if (!layer) return;
+
+  const box = pdfFitBox(v);
+  const vp = entry.pages[v.page - 1].getViewport({ scale: box.fit, offsetX: box.offsetX });
+  const raw = (document.getElementById("fb-search-input")?.value || "").trim().toLowerCase();
+  const q = raw.length >= 2 ? raw : "";
+  let html = "";
+
+  for (const it of items) {
+    const str = it.str;
+    if (!str || !str.trim()) continue;
+    const tx = pdfjsLib.Util.transform(vp.transform, it.transform);
+    if (Math.abs(tx[1]) > 0.01 || Math.abs(tx[2]) > 0.01) continue; // skip rotated text
+    const fh = Math.abs(tx[3]);
+    const x = tx[4], top = tx[5] - fh, w = it.width * box.fit, len = str.length;
+    if (x + w < 0 || x > box.w || !len) continue;
+
+    SKU_RE.lastIndex = 0;
+    let mm;
+    while ((mm = SKU_RE.exec(str))) {
+      const sku = mm[0];
+      const sx = x + (w * mm.index) / len, sw = (w * sku.length) / len;
+      const hit = q && sku.toLowerCase().includes(q);
+      html += `<button type="button" class="pdf-hot${hit ? " hit" : ""}" style="left:${(sx - 2).toFixed(1)}px;top:${(top - 2).toFixed(1)}px;width:${(sw + 4).toFixed(1)}px;height:${(fh + 4).toFixed(1)}px" title="${sku} → artiteq.com" onclick="openPdfSku('${sku}')"></button>`;
+    }
+    if (q) {
+      const low = str.toLowerCase();
+      let idx = low.indexOf(q);
+      while (idx >= 0) {
+        html += `<div class="pdf-mark" style="left:${(x + (w * idx) / len).toFixed(1)}px;top:${top.toFixed(1)}px;width:${((w * q.length) / len).toFixed(1)}px;height:${fh.toFixed(1)}px"></div>`;
+        idx = low.indexOf(q, idx + q.length);
+      }
+    }
+  }
+  layer.innerHTML = html;
+}
+
+// Article number clicked on the PDF page → Shopify quick-shop or store search
+function openPdfSku(sku) {
+  const key = skuCatalog[sku] ? sku : (skuCatalog[sku.replace(/^0+/, "")] ? sku.replace(/^0+/, "") : null);
+  if (key) return openShopifyProduct(key);
+  window.open(`https://www.artiteq.com/${currentLang}/search?q=${encodeURIComponent(sku)}`, "_blank", "noopener");
+  showToast(`${sku} → artiteq.com/${currentLang}/search`);
+}
+
+async function indexPdfText(entry) {
+  for (let i = 1; i <= entry.pages.length; i++) {
+    try { await pdfPageItems(entry, i); } catch (e) { entry.items[i - 1] = []; }
+  }
+  entry.text = entry.items.map(items => items.map(it => it.str).join(" ").replace(/\s+/g, " "));
+  entry.textLower = entry.text.map(s => s.toLowerCase());
+  const val = document.getElementById("fb-search-input")?.value || "";
+  if (pdfState.entry === entry && val.trim().length >= 2) handleSearch(val);
+}
+
+// Returns PDF page numbers whose text contains q
+function pdfFindText(q) {
+  const e = pdfState.entry;
+  if (!e || !e.textLower) return [];
+  q = q.toLowerCase();
+  const out = [];
+  e.textLower.forEach((s, i) => { if (s.includes(q)) out.push(i + 1); });
+  return out;
+}
+
+function handlePdfSearch(val, q, drop) {
+  const e = pdfState.entry;
+  const ui = pdfUi();
+  if (!e.textLower) {
+    drop.innerHTML = `<div style="padding:12px;font-size:12px;color:#64748B"><i class="fa-solid fa-circle-notch fa-spin"></i> ${ui.indexing}</div>`;
+    drop.style.display = "block";
+    drawPdfOverlay();
+    return;
+  }
+
+  const rows = [];
+  // Known Shopify products whose name matches (names may differ from the PDF wording)
+  Object.entries(skuCatalog).forEach(([sku, item]) => {
+    const title = item.name[currentLang] || item.name.en;
+    if (!sku.toLowerCase().includes(q) && !title.toLowerCase().includes(q)) return;
+    const pg = pdfFindText(sku)[0];
+    if (pg) rows.push({ page: pg, html: `<div style="font-size:12px;font-weight:700;color:var(--ink)">${escHtml(title)}</div>`, tag: sku });
+  });
+  // Full-text hits in the PDF
+  e.textLower.forEach((s, i) => {
+    const idx = s.indexOf(q);
+    if (idx < 0 || rows.length >= 40) return;
+    const txt = e.text[i];
+    const a = Math.max(0, idx - 38), b = Math.min(txt.length, idx + q.length + 38);
+    const snip = (a > 0 ? "…" : "") + escHtml(txt.slice(a, idx)) + `<mark>${escHtml(txt.slice(idx, idx + q.length))}</mark>` + escHtml(txt.slice(idx + q.length, b)) + (b < txt.length ? "…" : "");
+    rows.push({ page: i + 1, html: `<div style="font-size:11px;color:#334155;line-height:1.4">${snip}</div>`, tag: null });
+  });
+  trackSearchDebounced(q, rows.length);
+
+  drop.innerHTML = rows.length
+    ? rows.map(r => `
+        <button type="button" class="fb-search-hit" onclick="selectPdfHit(${r.page})">
+          <div>${r.html}<div style="font-size:10px;color:#64748B;margin-top:2px">PDF • p. ${e.meta[r.page - 1].label}</div></div>
+          <span class="sku-tag">${r.tag ? escHtml(r.tag) : "p. " + e.meta[r.page - 1].label}</span>
+        </button>`).join("")
+    : `<div style="padding:12px;font-size:12px;color:#64748B">${ui.none} "${escHtml(val)}".</div>`;
+  drop.style.display = "block";
+  drawPdfOverlay();
+}
+
+function selectPdfHit(page) {
+  document.getElementById("fb-search-drop").style.display = "none";
+  const q = document.getElementById("fb-search-input").value.trim().toLowerCase();
+  goToPdfPage(page, q);
+}
+
+// On narrow screens a spread is split in two; pick the half that contains `q`
+function pdfHalfFor(page, q) {
+  const e = pdfState.entry, m = e.meta[page - 1];
+  if (!q || !m.wide || pdfState.dual) return null;
+  const it = (e.items[page - 1] || []).find(i => i.str && i.str.toLowerCase().includes(q));
+  return it ? (it.transform[4] > m.w / 2 ? "R" : "L") : null;
+}
+
+function goToPdfPage(page, q) {
+  const half = pdfHalfFor(page, q);
+  const idx = pdfState.views.findIndex(v => v.page === page && (!half || v.half === half));
+  if (idx < 0) return;
+  lastTurnDir = idx >= pdfState.viewIdx ? "next" : "prev";
+  pdfState.viewIdx = idx;
+  if (zoom !== 1) { zoom = 1; panX = 0; panY = 0; applyTransform(); clearTimeout(pdfZoomTimer); }
+  renderSpread();
+}
+
+function pdfStep(dir) {
+  const idx = pdfState.viewIdx + dir;
+  if (idx < 0 || idx >= pdfState.views.length) return;
+  lastTurnDir = dir > 0 ? "next" : "prev";
+  pdfState.viewIdx = idx;
+  if (zoom !== 1) { zoom = 1; panX = 0; panY = 0; applyTransform(); clearTimeout(pdfZoomTimer); }
+  renderSpread();
+}
+
+// Chapters: category refs ("p. 10") mapped to the PDF page that holds that catalogue page
+function buildPdfToc() {
+  const e = pdfState.entry;
+  const list = document.getElementById("fb-toc-list");
+  const catToPdf = n => { const i = e.meta.findIndex(m => n >= m.first && n <= m.last); return i < 0 ? null : i + 1; };
+  const tocPage = pages.find(p => p.type === "toc");
+  const entries = [{ name: pdfUi().cover, page: 1, ref: "p. 1" }];
+  ((tocPage && tr(tocPage.categories)) || []).forEach(c => {
+    const num = parseInt(String(c.ref).replace(/\D+/g, ""), 10);
+    const pg = num ? catToPdf(num) : null;
+    if (pg) entries.push({ name: c.name, page: pg, ref: c.ref });
+  });
+  entries.push({ name: "Index", page: e.pages.length, ref: `p. ${e.meta[e.meta.length - 1].label}` });
+  list.innerHTML = entries.map(c => `
+    <button type="button" class="fb-toc-btn" data-pdf-toc="${c.page}" onclick="goToPdfPage(${c.page})">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(c.name)}</span>
+      <code style="font-size:10px;color:#94A3B8">${escHtml(c.ref)}</code>
+    </button>`).join("");
+  updatePdfIndicators();
+}
+
+// Thumbnail strip: real page previews, rendered lazily when scrolled into view
+let pdfThumbObserver;
+function buildPdfThumbnails() {
+  const e = pdfState.entry;
+  const strip = document.getElementById("fb-thumbs");
+  if (pdfThumbObserver) pdfThumbObserver.disconnect();
+  strip.innerHTML = e.meta.map((m, i) => `
+    <button type="button" class="fb-thumb pdf" data-pdf-thumb="${i + 1}" onclick="goToPdfPage(${i + 1})" title="p. ${m.label}">
+      <canvas width="${Math.round(58 * m.w / m.h)}" height="58" style="width:${Math.round(58 * m.w / m.h)}px"></canvas>
+      <code>p.${m.label}</code>
+    </button>`).join("");
+  pdfThumbObserver = new IntersectionObserver(obs => {
+    obs.forEach(o => {
+      if (!o.isIntersecting) return;
+      pdfThumbObserver.unobserve(o.target);
+      const n = +o.target.dataset.pdfThumb;
+      const cv = o.target.querySelector("canvas");
+      const page = e.pages[n - 1];
+      const scale = (58 * 2) / e.meta[n - 1].h;
+      cv.width = Math.round(e.meta[n - 1].w * scale);
+      cv.height = Math.round(e.meta[n - 1].h * scale);
+      page.render({ canvasContext: cv.getContext("2d"), viewport: page.getViewport({ scale }) }).promise.catch(() => {});
+    });
+  }, { root: strip, rootMargin: "0px 400px" });
+  strip.querySelectorAll(".fb-thumb").forEach(b => pdfThumbObserver.observe(b));
+  updatePdfIndicators();
+}
+
+function updatePdfIndicators() {
+  const v = pdfCurrentView();
+  if (!v) return;
+  let tocBest = null;
+  document.querySelectorAll(".fb-toc-btn[data-pdf-toc]").forEach(el => {
+    el.classList.remove("act");
+    if (+el.dataset.pdfToc <= v.page) tocBest = el;
+  });
+  if (tocBest) tocBest.classList.add("act");
+  const strip = document.getElementById("fb-thumbs");
+  document.querySelectorAll(".fb-thumb[data-pdf-thumb]").forEach(el => {
+    const act = +el.dataset.pdfThumb === v.page;
+    el.classList.toggle("act", act);
+    // Scroll only the strip horizontally (scrollIntoView could scroll the whole page)
+    if (act && (el.offsetLeft < strip.scrollLeft || el.offsetLeft + el.offsetWidth > strip.scrollLeft + strip.clientWidth)) {
+      strip.scrollLeft = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
+    }
+  });
 }
 </script>
 </body>
